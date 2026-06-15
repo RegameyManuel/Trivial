@@ -1,0 +1,2637 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivial Techno - 150 questions renforcées</title>
+<style>
+:root {
+    --bg: #080d08;
+    --panel: rgba(10, 15, 10, .82);
+    --panel-strong: rgba(17, 30, 18, .95);
+    --text: #f2f7ef;
+    --muted: #c6d1c1;
+    --accent: #b8f36f;
+    --accent-2: #f7d154;
+    --danger: #ff7373;
+    --ok: #85f29f;
+    --shadow: rgba(0, 0, 0, .45);
+    --border: rgba(210, 255, 180, .25);
+    --mat: #9f8b6f;
+    --info: #5aa7ff;
+    --histinfo: #b48cff;
+    --energie: #61d884;
+    --tech: #ffb45e;
+    --hard: #ff7373;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background:
+        radial-gradient(circle at top left, rgba(132, 255, 105, .10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 215, 80, .10), transparent 28%),
+        linear-gradient(135deg, #050805, #101810 45%, #060906);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    padding: 22px;
+}
+
+header {
+    max-width: 1400px;
+    margin: 0 auto 18px auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--panel);
+    box-shadow: 0 18px 40px var(--shadow);
+}
+
+h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(2rem, 4.5vw, 4.4rem);
+    letter-spacing: .02em;
+    color: var(--accent);
+    text-shadow: 0 0 18px rgba(184, 243, 111, .18);
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 395px 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 980px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--panel);
+    box-shadow: 0 18px 40px var(--shadow);
+    padding: 18px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+button {
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 750;
+    letter-spacing: .01em;
+    transition: transform .12s ease, background .12s ease, border .12s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.32);
+}
+
+button.primary {
+    background: rgba(184, 243, 111, .18);
+    border-color: rgba(184, 243, 111, .45);
+}
+
+button.warning {
+    background: rgba(247, 209, 84, .16);
+    border-color: rgba(247, 209, 84, .45);
+}
+
+button.danger {
+    background: rgba(255, 115, 115, .16);
+    border-color: rgba(255, 115, 115, .45);
+}
+
+button.hard {
+    background: rgba(255, 115, 115, .16);
+    border-color: rgba(255, 115, 115, .45);
+}
+
+.domain-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 12px;
+    font-size: 1.08rem;
+    font-weight: 850;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 14px currentColor;
+}
+
+.domain {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+.level-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 7px;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.level-title strong {
+    color: var(--text);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+}
+
+.qbtn {
+    padding: 8px 0;
+    border-radius: 13px;
+    font-size: .88rem;
+    min-height: 36px;
+}
+
+.qbtn.used {
+    opacity: .38;
+    text-decoration: line-through;
+}
+
+.qbtn.hard-number {
+    border-color: rgba(255, 115, 115, .38);
+}
+
+.scoreboard {
+    display: grid;
+    gap: 10px;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 11px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+.team strong {
+    font-size: 1rem;
+}
+
+.score {
+    min-width: 34px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent-2);
+}
+
+.small {
+    padding: 7px 11px;
+}
+
+.card {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    font-weight: 850;
+}
+
+.badge.difficulty-hard {
+    color: #ffd0d0;
+    border-color: rgba(255, 115, 115, .42);
+    background: rgba(255, 115, 115, .12);
+}
+
+.badge.difficulty-medium {
+    color: #fff0b3;
+    border-color: rgba(247, 209, 84, .42);
+    background: rgba(247, 209, 84, .11);
+}
+
+.question-number {
+    color: var(--accent-2);
+}
+
+.question {
+    margin: 22px 0;
+    font-size: clamp(1.75rem, 3.4vw, 4rem);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 750px) {
+    .answers {
+        grid-template-columns: 1fr;
+    }
+}
+
+.answer {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 17px;
+    min-height: 88px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.065);
+    border: 1px solid rgba(255,255,255,.13);
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    font-weight: 760;
+    cursor: pointer;
+}
+
+.answer .letter {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.10);
+    font-size: 1.35rem;
+    color: var(--accent-2);
+}
+
+.answer.selected {
+    outline: 4px solid rgba(247, 209, 84, .55);
+    background: rgba(247, 209, 84, .12);
+}
+
+.answer.correct {
+    outline: 4px solid rgba(133, 242, 159, .60);
+    background: rgba(133, 242, 159, .15);
+}
+
+.answer.wrong {
+    outline: 4px solid rgba(255, 115, 115, .55);
+    background: rgba(255, 115, 115, .13);
+}
+
+.reveal {
+    display: none;
+    margin-top: 16px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(133, 242, 159, .35);
+    background: rgba(133, 242, 159, .10);
+    font-size: clamp(1.15rem, 2vw, 1.65rem);
+}
+
+.reveal.visible {
+    display: block;
+}
+
+.empty {
+    margin: auto;
+    max-width: 780px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty h2 {
+    font-size: clamp(2rem, 4vw, 4.2rem);
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.empty p {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.footer-help {
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.stat {
+    padding: 10px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.stat strong {
+    color: var(--accent-2);
+    font-size: 1.1rem;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.timer-display {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent-2);
+    min-width: 80px;
+    text-align: center;
+}
+
+.progress {
+    height: 12px;
+    flex: 1;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255,255,255,.12);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .2s linear;
+}
+
+body.big-mode .question {
+    font-size: clamp(2.35rem, 5vw, 5.2rem);
+}
+
+body.big-mode .answer {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    min-height: 112px;
+}
+
+body.big-mode main {
+    grid-template-columns: 350px 1fr;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 0;
+    }
+    header, .panel {
+        box-shadow: none;
+        background: white;
+        border: 1px solid #999;
+    }
+    .controls, .timer, .score-panel {
+        display: none;
+    }
+    main {
+        display: block;
+    }
+    .card {
+        min-height: auto;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Trivial Techno</h1>
+    <p class="subtitle">150 questions QCM - 100 intermédiaires et 50 difficiles - 5e, 4e, 3e</p>
+    <div class="controls">
+        <button class="primary" onclick="randomQuestion()">Hasard total</button>
+        <button class="warning" onclick="randomByDifficulty('Intermédiaire')">Hasard intermédiaire</button>
+        <button class="hard" onclick="randomByDifficulty('Difficile')">Hasard difficile</button>
+        <button onclick="nextUnused()">Question suivante</button>
+        <button onclick="toggleBigMode()">Mode tableau</button>
+        <button onclick="toggleFullscreen()">Plein écran</button>
+        <button class="danger" onclick="resetGame()">Réinitialiser</button>
+    </div>
+</header>
+
+<main>
+    <aside>
+        <section class="panel" id="domainsPanel">
+            <div class="domain-title">Plateau des questions</div>
+            <div id="domains"></div>
+            <div class="stats" id="stats"></div>
+            <p class="footer-help">
+                Les questions difficiles peuvent servir de bonus, de finale ou de case spéciale. Raccourcis : Espace = réponse, H = hasard, I = intermédiaire, D = difficile, N = suivante.
+            </p>
+        </section>
+
+        <section class="panel score-panel" style="margin-top:18px;">
+            <div class="domain-title">Scores</div>
+            <div class="scoreboard" id="scoreboard"></div>
+            <p class="footer-help">
+                Suggestion : question intermédiaire = 1 point, question difficile = 2 points.
+            </p>
+        </section>
+    </aside>
+
+    <section class="panel card" id="card">
+        <div class="empty">
+            <h2>Prêt à jouer ?</h2>
+            <p>Choisis une question dans le plateau ou tire une question au hasard.</p>
+            <p>Version enrichie : 100 questions intermédiaires et 50 questions difficiles.</p>
+        </div>
+    </section>
+</main>
+
+<script>
+const QUESTIONS = [
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi l’acier est-il très utilisé dans la construction ?",
+        "a": [
+            "Il est rigide, résistant et relativement économique",
+            "Il est toujours inoxydable sans traitement",
+            "Il est aussi léger que le bois à volume égal",
+            "Il est transparent et facile à mouler"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle différence principale distingue l’acier de la fonte ?",
+        "a": [
+            "La fonte contient généralement plus de carbone que l’acier",
+            "L’acier ne contient jamais de fer",
+            "La fonte est toujours plus souple que l’acier",
+            "L’acier est un plastique renforcé"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi utilise-t-on parfois de l’acier inoxydable ?",
+        "a": [
+            "Pour limiter la corrosion dans certains milieux",
+            "Pour rendre le matériau conducteur de lumière",
+            "Pour supprimer totalement sa masse",
+            "Pour le transformer en matériau organique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est souvent choisi pour une pièce légère et conductrice de chaleur ?",
+        "a": [
+            "Aluminium",
+            "PVC",
+            "Bois aggloméré",
+            "Verre trempé"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est plutôt adapté pour isoler électriquement un câble ?",
+        "a": [
+            "PVC ou autre plastique isolant",
+            "Cuivre nu",
+            "Aluminium poli",
+            "Acier galvanisé"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’appelle-t-on une propriété mécanique d’un matériau ?",
+        "a": [
+            "Une réaction à un effort : résistance, dureté, élasticité",
+            "Sa capacité à afficher une image",
+            "Son prix dans un magasin",
+            "Son origine géographique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est généralement bon conducteur électrique ?",
+        "a": [
+            "Cuivre",
+            "Verre",
+            "Bois sec",
+            "Polystyrène"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi le bois peut-il être intéressant en construction ?",
+        "a": [
+            "Il peut être léger, isolant et renouvelable s’il est bien géré",
+            "Il est toujours plus résistant que l’acier",
+            "Il ne change jamais avec l’humidité",
+            "Il conduit très bien l’électricité"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un thermoplastique ?",
+        "a": [
+            "Un plastique qui peut ramollir sous l’effet de la chaleur",
+            "Un métal qui fond à basse température",
+            "Un bois compressé avec de la résine",
+            "Un verre qui devient magnétique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi le verre est-il utilisé dans les fenêtres ?",
+        "a": [
+            "Il laisse passer la lumière et résiste aux intempéries",
+            "Il est très souple et absorbe les chocs",
+            "Il conduit le courant sans danger",
+            "Il est plus léger que l’air"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Dans un objet technique, que désigne le choix d’un matériau ?",
+        "a": [
+            "La sélection d’une matière selon les contraintes de l’objet",
+            "La couleur choisie par hasard pour l’emballage",
+            "Le nom commercial donné au produit",
+            "La forme finale uniquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle propriété est utile pour comparer deux matériaux de même volume ?",
+        "a": [
+            "La masse volumique",
+            "La longueur du fabricant",
+            "Le nombre de vis utilisées",
+            "La couleur de surface"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est souvent choisi pour un manche d’outil isolant et agréable à tenir ?",
+        "a": [
+            "Bois ou plastique",
+            "Cuivre nu",
+            "Acier brut",
+            "Verre fin"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Que signifie “recycler” un matériau ?",
+        "a": [
+            "Le réutiliser comme matière première pour fabriquer autre chose",
+            "Le peindre pour le rendre neuf",
+            "Le stocker sans traitement",
+            "Le rendre obligatoirement plus solide"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est généralement fragile aux chocs mais résistant à la chaleur ?",
+        "a": [
+            "Céramique",
+            "Caoutchouc",
+            "Polyéthylène souple",
+            "Carton ondulé"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi associe-t-on parfois plusieurs matériaux dans un même objet ?",
+        "a": [
+            "Pour combiner leurs propriétés complémentaires",
+            "Pour éviter toute contrainte technique",
+            "Pour rendre l’objet forcément recyclable à 100 %",
+            "Pour supprimer la fonction d’usage"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Dans une bouteille d’eau, pourquoi utilise-t-on souvent du PET ?",
+        "a": [
+            "Il est léger, transparent et facile à mettre en forme",
+            "Il rouille lentement au contact de l’eau",
+            "Il conduit bien la chaleur comme le cuivre",
+            "Il est naturellement magnétique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel est le risque principal pour un métal ferreux non protégé dehors ?",
+        "a": [
+            "La corrosion par l’humidité et l’oxygène",
+            "La fusion à température ambiante",
+            "La transformation en verre",
+            "La perte de toute conductivité"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Quel matériau est souvent utilisé comme isolant thermique dans le bâtiment ?",
+        "a": [
+            "Laine minérale, polystyrène ou fibre de bois",
+            "Cuivre massif",
+            "Acier inoxydable",
+            "Aluminium plein"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Intermédiaire",
+        "q": "Une contrainte environnementale lors du choix d’un matériau peut être...",
+        "a": [
+            "sa recyclabilité ou son origine",
+            "la taille du logo sur l’objet",
+            "le nom du logiciel de dessin",
+            "la vitesse d’Internet"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Pourquoi un alliage est-il souvent plus intéressant qu’un métal pur ?",
+        "a": [
+            "Il peut offrir de meilleures propriétés mécaniques ou chimiques",
+            "Il est toujours moins cher et toujours plus léger",
+            "Il devient automatiquement biodégradable",
+            "Il perd toute conductivité électrique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Quel énoncé décrit le mieux la différence entre dureté et ténacité ?",
+        "a": [
+            "La dureté résiste aux rayures, la ténacité résiste à la rupture",
+            "La dureté mesure la masse, la ténacité mesure la couleur",
+            "La dureté concerne les plastiques, la ténacité les métaux uniquement",
+            "Les deux mots désignent exactement la même propriété"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Pourquoi un acier peut-il être galvanisé ?",
+        "a": [
+            "Pour le protéger par une couche de zinc contre la corrosion",
+            "Pour remplacer le fer par de l’aluminium dans tout le volume",
+            "Pour le rendre transparent aux ondes lumineuses",
+            "Pour le transformer en thermoplastique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Dans un composite fibre de verre/résine, quel rôle jouent souvent les fibres ?",
+        "a": [
+            "Elles renforcent mécaniquement la pièce",
+            "Elles servent uniquement de colorant",
+            "Elles empêchent toute déformation thermique",
+            "Elles remplacent totalement la matrice"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le cuivre est-il très utilisé dans les câbles électriques ?",
+        "a": [
+            "Il conduit bien l’électricité et reste relativement ductile",
+            "Il est isolant et impossible à plier",
+            "Il est moins conducteur que le bois sec",
+            "Il rouille comme l’acier doux au contact de l’air"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Quel critère est le plus pertinent pour choisir un matériau de charnière ?",
+        "a": [
+            "Résistance à l’usure et aux efforts répétés",
+            "Transparence en lumière visible",
+            "Capacité à flotter dans l’air",
+            "Couleur identique à l’emballage"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Qu’est-ce qui distingue surtout un thermodurcissable d’un thermoplastique ?",
+        "a": [
+            "Après durcissement, il ne se ramollit pas simplement en le chauffant",
+            "Il est toujours fabriqué à partir de bois naturel",
+            "Il fond toujours plus facilement qu’un thermoplastique",
+            "Il est toujours recyclable par simple fusion"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Pourquoi parle-t-on de fatigue d’un matériau ?",
+        "a": [
+            "Parce que des efforts répétés peuvent provoquer une rupture progressive",
+            "Parce qu’un matériau perd sa couleur dans le noir",
+            "Parce qu’un matériau devient plus lourd avec le temps",
+            "Parce que seul le bois peut se déformer"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Quel choix est le plus cohérent pour une coque d’appareil légère, rigide et moulable en grande série ?",
+        "a": [
+            "ABS ou polycarbonate selon les contraintes",
+            "Acier épais non protégé",
+            "Verre fin sans traitement",
+            "Cuivre massif"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Matériaux",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le titane est-il utilisé dans certains domaines exigeants ?",
+        "a": [
+            "Il combine bonne résistance mécanique, faible masse et résistance à la corrosion",
+            "Il est le métal courant le moins cher",
+            "Il est plus transparent que le verre",
+            "Il est un excellent isolant électrique universel"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Dans un réseau, à quoi sert une adresse IP ?",
+        "a": [
+            "Identifier une machine ou une interface sur un réseau",
+            "Définir la taille physique de l’écran",
+            "Enregistrer automatiquement tous les mots de passe",
+            "Remplacer le câble d’alimentation"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel est le rôle principal du DNS ?",
+        "a": [
+            "Faire correspondre un nom de domaine à une adresse IP",
+            "Contrôler la température du processeur",
+            "Dessiner la mise en page d’un site",
+            "Remplacer un antivirus"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle différence simple peut-on faire entre Internet et le Web ?",
+        "a": [
+            "Internet est un réseau mondial, le Web est un service qui l’utilise",
+            "Le Web est le câble, Internet est le navigateur",
+            "Internet n’existe que sur les smartphones",
+            "Le Web sert seulement aux emails"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi sert un navigateur web ?",
+        "a": [
+            "Demander, recevoir et afficher des pages web",
+            "Créer automatiquement le réseau du collège",
+            "Stocker uniquement les fichiers système",
+            "Convertir du courant alternatif en courant continu"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel langage décrit principalement la structure d’une page web ?",
+        "a": [
+            "HTML",
+            "CSS",
+            "SQL",
+            "Python"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel langage sert principalement à mettre en forme une page web ?",
+        "a": [
+            "CSS",
+            "HTML",
+            "DNS",
+            "RJ45"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel rôle joue JavaScript dans beaucoup de sites web ?",
+        "a": [
+            "Ajouter des interactions et modifier la page côté navigateur",
+            "Attribuer une adresse IP fixe à chaque ordinateur",
+            "Remplacer le serveur DNS",
+            "Transformer un écran en routeur"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un serveur web ?",
+        "a": [
+            "Un ordinateur ou logiciel qui fournit des pages ou services web",
+            "Un câble reliant deux écrans",
+            "Un navigateur installé sur chaque poste",
+            "Une imprimante partagée uniquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Que signifie généralement LAN ?",
+        "a": [
+            "Réseau local",
+            "Réseau mondial public",
+            "Langage de page web",
+            "Mémoire permanente"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel appareil relie souvent plusieurs machines dans un réseau local filaire ?",
+        "a": [
+            "Un switch",
+            "Un clavier",
+            "Un écran",
+            "Un scanner"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel appareil permet généralement de relier un réseau local à Internet ?",
+        "a": [
+            "Un routeur ou une box",
+            "Une multiprise simple",
+            "Un disque dur externe",
+            "Un moniteur"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Que fait HTTPS par rapport à HTTP ?",
+        "a": [
+            "Il chiffre les échanges entre le navigateur et le site",
+            "Il garantit que tout le contenu est vrai",
+            "Il supprime le besoin d’adresse IP",
+            "Il rend le site accessible sans réseau"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi sert un mot de passe fort ?",
+        "a": [
+            "Réduire le risque qu’un compte soit deviné ou forcé",
+            "Empêcher toute panne matérielle",
+            "Accélérer systématiquement la connexion Internet",
+            "Remplacer toutes les mises à jour"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un cookie sur le Web ?",
+        "a": [
+            "Une petite donnée stockée par le navigateur pour un site",
+            "Un programme qui casse forcément l’ordinateur",
+            "Une adresse IP de secours",
+            "Un langage de programmation"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un pare-feu ?",
+        "a": [
+            "Un système qui filtre des communications réseau selon des règles",
+            "Un écran anti-lumière bleue",
+            "Un outil qui augmente la mémoire vive",
+            "Une sauvegarde automatique de tous les fichiers"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Une IA générative peut principalement...",
+        "a": [
+            "produire du contenu à partir d’une consigne",
+            "vérifier automatiquement toute vérité scientifique",
+            "remplacer tous les capteurs d’un robot",
+            "fonctionner sans données d’entraînement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi une IA peut-elle produire une réponse fausse ?",
+        "a": [
+            "Elle prédit des réponses probables sans garantir la vérité",
+            "Elle refuse toujours les questions difficiles",
+            "Elle ne fonctionne que hors ligne",
+            "Elle ne lit jamais les mots de la consigne"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Dans l’entraînement d’une IA, que désignent les données ?",
+        "a": [
+            "Les exemples utilisés pour apprendre des régularités",
+            "Les câbles qui alimentent le serveur",
+            "La couleur choisie pour l’interface",
+            "Le nom commercial du logiciel"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un biais dans une IA ?",
+        "a": [
+            "Une tendance à produire certains résultats à cause des données ou du modèle",
+            "Une panne électrique du clavier",
+            "Une augmentation de la taille de l’écran",
+            "Un mode de navigation privée"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Intermédiaire",
+        "q": "Quel comportement est le plus prudent avec une réponse d’IA ?",
+        "a": [
+            "Vérifier les informations importantes avec d’autres sources",
+            "La copier toujours sans réfléchir",
+            "La considérer comme une preuve officielle",
+            "Supprimer toutes les autres recherches"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Pourquoi deux appareils d’un même réseau ne doivent-ils pas avoir la même adresse IP ?",
+        "a": [
+            "Cela crée un conflit qui empêche d’identifier correctement la destination",
+            "Cela accélère uniquement le Wi-Fi",
+            "Cela transforme automatiquement le réseau en Web",
+            "Cela empêche seulement l’affichage des couleurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Dans une URL, quelle partie identifie souvent le nom du site ?",
+        "a": [
+            "Le nom de domaine",
+            "Le protocole de chiffrement de disque",
+            "La résolution de l’écran",
+            "Le type de processeur"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Quelle différence existe entre un switch et un routeur dans un réseau simple ?",
+        "a": [
+            "Le switch relie des machines du LAN, le routeur relie des réseaux différents",
+            "Le routeur sert seulement à afficher du HTML",
+            "Le switch remplace le navigateur web",
+            "Les deux termes désignent toujours exactement le même appareil"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le chiffrement est-il important sur un réseau ?",
+        "a": [
+            "Il rend les données difficilement lisibles par un tiers non autorisé",
+            "Il empêche toute erreur de saisie",
+            "Il augmente forcément le débit Internet",
+            "Il remplace la sauvegarde des fichiers"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Que signifie approximativement “entraîner” un modèle d’IA ?",
+        "a": [
+            "Ajuster ses paramètres à partir de nombreux exemples",
+            "Lui installer physiquement un moteur",
+            "Lui donner une adresse IP plus rapide",
+            "Le brancher sur un écran plus grand"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Quelle limite importante d’une IA générative faut-il connaître ?",
+        "a": [
+            "Elle peut formuler une réponse crédible mais incorrecte",
+            "Elle ne sait produire que des images en noir et blanc",
+            "Elle ne peut pas traiter de texte",
+            "Elle donne toujours ses sources réelles"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Quel énoncé décrit le mieux une API ?",
+        "a": [
+            "Une interface permettant à des logiciels de communiquer",
+            "Un câble réseau à quatre paires torsadées",
+            "Une méthode pour nettoyer un écran",
+            "Une règle de grammaire HTML"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Pourquoi les mises à jour de sécurité sont-elles importantes ?",
+        "a": [
+            "Elles corrigent des failles qui peuvent être exploitées",
+            "Elles augmentent toujours la taille de l’écran",
+            "Elles changent uniquement les icônes",
+            "Elles remplacent tous les mots de passe"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Quelle différence simple oppose authentification et autorisation ?",
+        "a": [
+            "L’authentification vérifie l’identité, l’autorisation vérifie les droits",
+            "L’autorisation donne un mot de passe, l’authentification formate le disque",
+            "Ce sont deux noms pour le Wi-Fi",
+            "L’authentification concerne le matériel, jamais les comptes"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Informatique, web, réseau et IA",
+        "difficulty": "Difficile",
+        "q": "Dans un réseau, que mesure le débit ?",
+        "a": [
+            "La quantité de données transmise par unité de temps",
+            "La distance entre deux écrans",
+            "La température du processeur",
+            "Le nombre de logiciels installés"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Alan Turing est notamment associé...",
+        "a": [
+            "aux bases théoriques du calcul et au décryptage pendant la Seconde Guerre mondiale",
+            "à l’invention du réseau social Facebook",
+            "à la création du premier smartphone commercial",
+            "au lancement de YouTube"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi servaient les cartes perforées dans l’histoire du calcul ?",
+        "a": [
+            "À stocker ou transmettre des instructions et des données",
+            "À refroidir les premiers processeurs",
+            "À afficher des images en couleur",
+            "À connecter les ordinateurs au Wi-Fi"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle technologie était très présente dans les premiers ordinateurs électroniques ?",
+        "a": [
+            "Les tubes ou lampes électroniques",
+            "Les écrans tactiles capacitifs",
+            "Les batteries lithium-polymère",
+            "Les clés USB"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi le transistor a-t-il été une étape majeure ?",
+        "a": [
+            "Il a permis des machines plus petites, plus fiables et moins énergivores",
+            "Il a supprimé le besoin de mémoire",
+            "Il a rendu Internet obligatoire",
+            "Il a remplacé tous les langages de programmation"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Qu’est-ce qu’un circuit intégré ?",
+        "a": [
+            "Un ensemble de composants électroniques miniaturisés sur une puce",
+            "Un réseau social installé sur un serveur",
+            "Un clavier avec plusieurs touches",
+            "Un câble qui transporte seulement du son"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "ARPANET est généralement présenté comme...",
+        "a": [
+            "un ancêtre d’Internet",
+            "le premier ordinateur portable grand public",
+            "un moteur de recherche français",
+            "un langage pour créer des pages web"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi TCP/IP est-il important dans l’histoire des réseaux ?",
+        "a": [
+            "Il a aidé des réseaux différents à communiquer entre eux",
+            "Il a permis d’imprimer les premiers livres",
+            "Il a inventé les écrans plats",
+            "Il a remplacé tous les ordinateurs personnels"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Qui est associé à la création du World Wide Web ?",
+        "a": [
+            "Tim Berners-Lee",
+            "Alan Turing",
+            "Bill Gates",
+            "Mark Zuckerberg"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle invention a rendu le Web plus simple à utiliser pour le grand public ?",
+        "a": [
+            "Les navigateurs graphiques",
+            "Les cartes perforées manuelles",
+            "Les machines à calculer mécaniques",
+            "Les tubes cathodiques seuls"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle entreprise est associée au Macintosh de 1984 ?",
+        "a": [
+            "Apple",
+            "IBM",
+            "Google",
+            "Meta"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Que représente l’arrivée du micro-ordinateur personnel ?",
+        "a": [
+            "Un accès plus large à l’informatique dans les foyers et les bureaux",
+            "La disparition des logiciels",
+            "La fin des réseaux informatiques",
+            "Le retour aux machines uniquement mécaniques"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quel système d’exploitation a fortement marqué les micro-ordinateurs compatibles PC ?",
+        "a": [
+            "MS-DOS puis Windows",
+            "Android dès les années 1970",
+            "iOS sur tous les PC de bureau",
+            "ARPANET OS"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Que permettait le courrier électronique avant les réseaux sociaux modernes ?",
+        "a": [
+            "Échanger des messages numériques entre utilisateurs",
+            "Publier uniquement des vidéos courtes",
+            "Installer un processeur à distance",
+            "Remplacer les disques durs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle activité s’est développée avec les moteurs de recherche ?",
+        "a": [
+            "Trouver plus facilement des pages et informations sur le Web",
+            "Produire automatiquement de l’électricité",
+            "Réparer les écrans cassés",
+            "Fabriquer des ordinateurs sans composants"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quel service est apparu avant beaucoup de réseaux sociaux actuels ?",
+        "a": [
+            "Les forums et blogs en ligne",
+            "Le GPS automobile uniquement",
+            "Les imprimantes 3D domestiques uniquement",
+            "La télévision mécanique du XIXe siècle"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Facebook a été lancé au début...",
+        "a": [
+            "des années 2000",
+            "des années 1960",
+            "des années 1980",
+            "des années 2020"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "YouTube est surtout connu pour avoir popularisé...",
+        "a": [
+            "le partage de vidéos en ligne",
+            "les cartes perforées domestiques",
+            "les premiers calculateurs mécaniques",
+            "les processeurs à lampes"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "L’arrivée des smartphones a changé Internet car...",
+        "a": [
+            "l’accès au Web est devenu plus mobile et fréquent",
+            "Internet a cessé d’utiliser des serveurs",
+            "les pages web ont disparu",
+            "les réseaux câblés sont devenus impossibles"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi les réseaux sociaux ont-ils transformé la diffusion de l’information ?",
+        "a": [
+            "Chaque utilisateur peut publier, partager et réagir rapidement",
+            "Seules les administrations peuvent écrire sur Internet",
+            "Les messages doivent être imprimés avant publication",
+            "Ils interdisent toute image"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Intermédiaire",
+        "q": "Quel risque accompagne l’essor des réseaux sociaux ?",
+        "a": [
+            "La diffusion rapide de fausses informations",
+            "La disparition automatique des ordinateurs",
+            "L’impossibilité d’écrire des textes",
+            "La suppression de tous les serveurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Pourquoi la “machine de Turing” est-elle importante ?",
+        "a": [
+            "Elle sert de modèle théorique pour comprendre ce qu’un calcul automatique peut faire",
+            "Elle est le premier ordinateur portable vendu au public",
+            "Elle est un réseau social expérimental",
+            "Elle est un moteur de recherche des années 1990"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Quel lien existe entre Babbage et Ada Lovelace ?",
+        "a": [
+            "Babbage a conçu une machine analytique, Lovelace a écrit un programme théorique pour celle-ci",
+            "Ils ont créé ensemble le protocole TCP/IP",
+            "Ils ont fondé une entreprise de smartphones",
+            "Ils ont inventé les écrans OLED"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Pourquoi les circuits intégrés ont-ils accéléré l’informatique moderne ?",
+        "a": [
+            "Ils ont permis de placer beaucoup de composants sur une petite puce",
+            "Ils ont supprimé le besoin de courant électrique",
+            "Ils ont rendu tous les ordinateurs mécaniques",
+            "Ils ont remplacé les logiciels par des engrenages"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Quelle différence oppose l’Internet historique au World Wide Web ?",
+        "a": [
+            "Internet est l’infrastructure réseau, le Web est un système de pages et de liens",
+            "Le Web existait avant l’électricité, Internet après les smartphones",
+            "Internet est un navigateur, le Web est un câble",
+            "Les deux sont synonymes dans tous les contextes techniques"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le protocole HTTP a-t-il été central pour le Web ?",
+        "a": [
+            "Il définit comment un navigateur et un serveur échangent des ressources web",
+            "Il fabrique physiquement les microprocesseurs",
+            "Il remplace le système d’exploitation",
+            "Il chiffre toujours les disques durs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Quel changement a accompagné le passage du Web 1.0 au Web dit participatif ?",
+        "a": [
+            "Les utilisateurs ont davantage publié et interagi avec les contenus",
+            "Les sites ont cessé d’utiliser des serveurs",
+            "Les ordinateurs sont redevenus uniquement mécaniques",
+            "Les navigateurs ont disparu"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Pourquoi les moteurs de recherche sont-ils devenus essentiels avec la croissance du Web ?",
+        "a": [
+            "Le nombre de pages rendait nécessaire l’indexation et le classement des informations",
+            "Les adresses IP ont totalement disparu",
+            "Les sites web sont devenus uniquement locaux",
+            "Les câbles réseau ont été interdits"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Quel énoncé décrit le mieux l’évolution vers les réseaux sociaux modernes ?",
+        "a": [
+            "Elle combine profils personnels, publication, abonnements, recommandations et interactions",
+            "Elle repose uniquement sur l’envoi de fichiers par disquette",
+            "Elle est indépendante du Web et des smartphones",
+            "Elle interdit toute création de contenu par les utilisateurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Pourquoi les algorithmes de recommandation sont-ils importants dans les plateformes sociales ?",
+        "a": [
+            "Ils influencent fortement les contenus visibles par chaque utilisateur",
+            "Ils servent uniquement à refroidir les serveurs",
+            "Ils remplacent la connexion Internet",
+            "Ils empêchent toute publicité"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire de l’informatique",
+        "difficulty": "Difficile",
+        "q": "Quel problème technique et social est devenu central avec les grandes plateformes ?",
+        "a": [
+            "La gestion des données personnelles et de la modération des contenus",
+            "La disparition totale des bases de données",
+            "L’absence de tout serveur dans le monde",
+            "L’impossibilité de publier des images"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Le pétrole, le charbon et le gaz naturel sont appelés énergies fossiles car...",
+        "a": [
+            "ils proviennent de matière organique transformée sur de très longues durées",
+            "ils sont produits en quelques jours par les panneaux solaires",
+            "ils ne contiennent jamais de carbone",
+            "ils sont créés directement par les centrales nucléaires"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle source d’énergie est renouvelable à l’échelle humaine ?",
+        "a": [
+            "Le vent",
+            "Le charbon",
+            "Le pétrole brut",
+            "Le gaz naturel"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle forme d’énergie est liée au mouvement ?",
+        "a": [
+            "Énergie cinétique",
+            "Énergie chimique",
+            "Énergie nucléaire",
+            "Énergie lumineuse"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle forme d’énergie est stockée dans une batterie ?",
+        "a": [
+            "Énergie chimique",
+            "Énergie gravitationnelle uniquement",
+            "Énergie sonore",
+            "Énergie cinétique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Une ampoule LED convertit principalement de l’énergie électrique en...",
+        "a": [
+            "énergie lumineuse avec un peu de chaleur",
+            "énergie nucléaire puis chimique",
+            "énergie mécanique uniquement",
+            "énergie gravitationnelle"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Dans une centrale thermique à flamme, que brûle-t-on souvent ?",
+        "a": [
+            "Du charbon, du gaz ou du fioul",
+            "De l’uranium sans réaction nucléaire",
+            "De l’eau liquide pure",
+            "Des aimants permanents"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Dans une centrale nucléaire, quelle réaction produit la chaleur ?",
+        "a": [
+            "La fission de noyaux atomiques lourds",
+            "La combustion directe du charbon",
+            "La photosynthèse de panneaux solaires",
+            "La rotation d’une antenne Wi-Fi"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi sert une turbine dans beaucoup de centrales électriques ?",
+        "a": [
+            "Transformer l’énergie d’un fluide en rotation mécanique",
+            "Stocker l’électricité pendant des années",
+            "Créer directement du pétrole",
+            "Remplacer le réseau électrique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quel élément transforme une rotation mécanique en électricité dans une centrale ?",
+        "a": [
+            "Un alternateur",
+            "Un radiateur",
+            "Un routeur",
+            "Une batterie au plomb"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle énergie dépend de la hauteur et de la masse d’un objet ?",
+        "a": [
+            "Énergie potentielle de pesanteur",
+            "Énergie lumineuse",
+            "Énergie chimique uniquement",
+            "Énergie sonore"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "L’énergie thermique est liée principalement...",
+        "a": [
+            "à la température et à l’agitation des particules",
+            "au nombre de pixels d’un écran",
+            "à l’adresse IP d’une machine",
+            "à la couleur d’un matériau"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi dit-on que le solaire photovoltaïque est intermittent ?",
+        "a": [
+            "Sa production dépend de l’ensoleillement",
+            "Il fonctionne seulement avec du charbon",
+            "Il nécessite toujours du pétrole dans les panneaux",
+            "Il produit uniquement la nuit"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle source d’énergie émet du CO₂ lors de sa combustion ?",
+        "a": [
+            "Gaz naturel",
+            "Uranium en fission",
+            "Vent",
+            "Chute d’eau"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quel exemple montre une conversion d’énergie mécanique en énergie électrique ?",
+        "a": [
+            "Une dynamo de vélo",
+            "Une pile dans une télécommande",
+            "Un radiateur électrique",
+            "Une bougie qui brûle"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Que signifie rendement énergétique ?",
+        "a": [
+            "La part d’énergie utile obtenue par rapport à l’énergie reçue",
+            "La couleur de l’énergie produite",
+            "La durée de vie administrative d’un objet",
+            "Le prix du carburant uniquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi l’isolation d’un bâtiment économise-t-elle de l’énergie ?",
+        "a": [
+            "Elle limite les pertes thermiques",
+            "Elle augmente la vitesse du Wi-Fi",
+            "Elle transforme les murs en batteries",
+            "Elle supprime tout besoin de lumière"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quel dispositif stocke de l’énergie sous forme d’eau en hauteur ?",
+        "a": [
+            "Un barrage ou une station de pompage-turbinage",
+            "Une éolienne seule",
+            "Une centrale à charbon",
+            "Une prise électrique domestique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quel est l’intérêt d’un mix énergétique ?",
+        "a": [
+            "Utiliser plusieurs sources pour répondre aux besoins et limiter certains risques",
+            "Utiliser une seule source en permanence",
+            "Supprimer toute transformation d’énergie",
+            "Éviter le réseau électrique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle affirmation correspond au principe de conservation de l’énergie ?",
+        "a": [
+            "L’énergie se transforme, mais ne disparaît pas simplement",
+            "L’énergie se crée toujours sans source",
+            "L’énergie utile est toujours égale à 100 %",
+            "L’énergie thermique n’existe que dans les moteurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Intermédiaire",
+        "q": "Quelle forme d’énergie transporte une onde sonore ?",
+        "a": [
+            "Énergie mécanique liée aux vibrations",
+            "Énergie nucléaire faible",
+            "Énergie chimique stockée",
+            "Énergie potentielle électrique uniquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Pourquoi une centrale thermique a-t-elle rarement un rendement de 100 % ?",
+        "a": [
+            "Une partie de l’énergie est perdue sous forme de chaleur non utile",
+            "La turbine refuse de tourner en continu",
+            "L’alternateur transforme toujours l’électricité en pétrole",
+            "Le combustible ne contient aucune énergie chimique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Quelle chaîne de conversions est la plus correcte pour une centrale à charbon ?",
+        "a": [
+            "chimique → thermique → mécanique → électrique",
+            "électrique → chimique → nucléaire → lumineuse",
+            "mécanique → solaire → chimique → thermique",
+            "lumineuse → sonore → chimique → gravitationnelle"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le stockage est-il important avec certaines énergies renouvelables ?",
+        "a": [
+            "La production peut varier selon la météo ou le moment de la journée",
+            "Elles produisent toujours exactement à la demande",
+            "Elles ne peuvent jamais être raccordées au réseau",
+            "Elles transforment l’électricité en charbon"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Quelle différence principale oppose puissance et énergie ?",
+        "a": [
+            "La puissance est un débit d’énergie, l’énergie est une quantité",
+            "La puissance se mesure en litres, l’énergie en volts uniquement",
+            "La puissance concerne les solides, l’énergie les liquides",
+            "Ce sont deux mots strictement identiques"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Dans une voiture thermique, quelle conversion principale a lieu dans le moteur ?",
+        "a": [
+            "Énergie chimique du carburant → énergie thermique puis mécanique",
+            "Énergie solaire → énergie nucléaire",
+            "Énergie électrique → pétrole brut",
+            "Énergie sonore → énergie chimique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le nucléaire est-il souvent considéré comme bas carbone en fonctionnement ?",
+        "a": [
+            "La fission ne repose pas sur la combustion d’un carburant fossile",
+            "Il ne nécessite aucune construction ni aucun combustible",
+            "Il absorbe le CO₂ de l’atmosphère pendant la réaction",
+            "Il fonctionne uniquement grâce au vent"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Quel problème est spécifique à l’énergie nucléaire par rapport au charbon ?",
+        "a": [
+            "La gestion de déchets radioactifs sur de longues durées",
+            "La nécessité de brûler du carbone à chaque seconde",
+            "L’absence totale de production de chaleur",
+            "L’impossibilité de produire de l’électricité en continu"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Pourquoi parle-t-on d’énergie primaire et d’énergie finale ?",
+        "a": [
+            "L’énergie primaire vient de la source, l’énergie finale est livrée à l’utilisateur",
+            "L’énergie finale est toujours plus grande que l’énergie primaire",
+            "L’énergie primaire concerne seulement les piles",
+            "L’énergie finale désigne uniquement la lumière"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Quel exemple illustre une perte énergétique dans une transmission mécanique ?",
+        "a": [
+            "L’échauffement dû aux frottements",
+            "La création gratuite de mouvement",
+            "La disparition du poids de l’objet",
+            "La transformation du métal en verre"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Sources et formes d’énergie",
+        "difficulty": "Difficile",
+        "q": "Dans une pile à combustible à hydrogène, que produit principalement la réaction ?",
+        "a": [
+            "De l’électricité, de la chaleur et de l’eau",
+            "Du charbon, du pétrole et du CO₂ solide",
+            "De l’uranium enrichi",
+            "Un champ magnétique sans réaction chimique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi la machine à vapeur a-t-elle marqué la Révolution industrielle ?",
+        "a": [
+            "Elle a fourni une puissance mécanique indépendante de la force humaine ou animale",
+            "Elle a inventé directement les réseaux sociaux",
+            "Elle a supprimé tous les ateliers",
+            "Elle a remplacé l’électricité dans les ordinateurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel progrès technique a facilité le transport ferroviaire au XIXe siècle ?",
+        "a": [
+            "La locomotive à vapeur",
+            "Le moteur de recherche",
+            "Le GPS satellite",
+            "La fibre optique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Les frères Wright sont associés...",
+        "a": [
+            "au vol motorisé contrôlé",
+            "à l’invention du moteur diesel",
+            "à la première centrale nucléaire",
+            "au premier réseau social"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel élément est indispensable au contrôle d’un avion ?",
+        "a": [
+            "Des gouvernes comme ailerons, profondeur et direction",
+            "Un clavier mécanique uniquement",
+            "Une cheminée de chaudière",
+            "Une antenne 5G sur l’aile"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi la chaîne de montage de Ford est-elle importante ?",
+        "a": [
+            "Elle a augmenté la production en standardisant les tâches",
+            "Elle a supprimé le besoin de pièces détachées",
+            "Elle a rendu chaque voiture entièrement unique",
+            "Elle a remplacé tous les ouvriers par des avions"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel moteur a fortement accompagné le développement de l’automobile ?",
+        "a": [
+            "Le moteur à combustion interne",
+            "La machine de Turing",
+            "Le moteur de recherche",
+            "La turbine d’éolienne domestique uniquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi sert une boîte de vitesses dans une voiture ?",
+        "a": [
+            "Adapter le couple et la vitesse de rotation aux conditions de conduite",
+            "Stocker le carburant liquide",
+            "Produire l’électricité du réseau national",
+            "Remplacer les freins"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi l’imprimerie à caractères mobiles a-t-elle été importante ?",
+        "a": [
+            "Elle a facilité la diffusion des livres et des connaissances",
+            "Elle a inventé le moteur à explosion",
+            "Elle a permis le premier vol motorisé",
+            "Elle a créé les centrales solaires"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "La pasteurisation est une technique liée...",
+        "a": [
+            "à la conservation des aliments par traitement thermique",
+            "au guidage des avions par satellite",
+            "à la création de pages web",
+            "au soudage des rails"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel principe est utilisé par le GPS ?",
+        "a": [
+            "Des signaux de satellites et des calculs de distance/temps",
+            "La lecture directe des plaques de rue par câble",
+            "Une boussole reliée à une pile uniquement",
+            "Une carte papier mise à jour automatiquement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi les matériaux composites sont-ils utilisés en aviation moderne ?",
+        "a": [
+            "Ils peuvent réduire la masse tout en conservant une bonne résistance",
+            "Ils sont toujours plus lourds que l’acier",
+            "Ils empêchent totalement l’usure",
+            "Ils remplacent le besoin de moteurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel progrès a rendu les appareils électroniques beaucoup plus petits ?",
+        "a": [
+            "La miniaturisation des composants et les circuits intégrés",
+            "L’augmentation de la taille des machines à vapeur",
+            "Le retour aux engrenages en bois",
+            "La suppression des transistors"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "À quoi sert un alternateur dans beaucoup de systèmes techniques ?",
+        "a": [
+            "Produire de l’électricité à partir d’une rotation",
+            "Stocker de l’eau potable",
+            "Mesurer uniquement la vitesse du vent",
+            "Remplacer un moteur thermique"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi le radar a-t-il été important dans l’histoire des techniques ?",
+        "a": [
+            "Il permet de détecter des objets à distance par ondes électromagnétiques",
+            "Il fabrique automatiquement du carburant",
+            "Il remplace toutes les cartes géographiques",
+            "Il transforme le bois en métal"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel domaine a bénéficié de la maîtrise de la radioactivité et de la fission ?",
+        "a": [
+            "La production d’énergie nucléaire et certains usages médicaux",
+            "La fabrication des livres en papier",
+            "Le tissage manuel uniquement",
+            "La navigation à voile sans instrument"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi l’ascenseur a-t-il transformé les bâtiments urbains ?",
+        "a": [
+            "Il a rendu les immeubles hauts plus pratiques à utiliser",
+            "Il a supprimé le béton armé",
+            "Il a remplacé les escaliers dans toutes les maisons",
+            "Il a empêché la construction en hauteur"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel rôle a joué le béton armé dans la construction ?",
+        "a": [
+            "Associer béton et acier pour mieux résister à certains efforts",
+            "Remplacer totalement tous les métaux",
+            "Rendre les murs transparents",
+            "Produire de l’électricité sans centrale"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi la réfrigération a-t-elle été un progrès majeur ?",
+        "a": [
+            "Elle a amélioré la conservation et le transport des aliments",
+            "Elle a rendu inutile toute agriculture",
+            "Elle a inventé le moteur à vapeur",
+            "Elle a supprimé les besoins d’énergie"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Quel progrès technique est lié à la conquête spatiale ?",
+        "a": [
+            "Les lanceurs, satellites, télécommunications et matériaux avancés",
+            "Les machines à écrire mécaniques uniquement",
+            "Les moulins à vent médiévaux",
+            "Les premières locomotives à vapeur"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Intermédiaire",
+        "q": "Pourquoi les normes techniques sont-elles importantes ?",
+        "a": [
+            "Elles facilitent la compatibilité, la sécurité et la qualité",
+            "Elles empêchent toute innovation",
+            "Elles remplacent les matériaux",
+            "Elles sont utiles uniquement pour la décoration"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le passage de l’artisanat à l’industrie a-t-il changé la production ?",
+        "a": [
+            "Il a introduit mécanisation, standardisation et production en série",
+            "Il a rendu chaque pièce impossible à reproduire",
+            "Il a supprimé la division du travail",
+            "Il a interdit l’utilisation de machines"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Quel compromis technique est fréquent en aviation ?",
+        "a": [
+            "Réduire la masse tout en conservant résistance et sécurité",
+            "Augmenter la masse pour économiser systématiquement le carburant",
+            "Supprimer l’aérodynamique grâce aux moteurs",
+            "Utiliser uniquement des matériaux naturels non traités"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le moteur Diesel a-t-il eu un intérêt industriel ?",
+        "a": [
+            "Son rendement peut être élevé pour des usages lourds",
+            "Il fonctionne sans compression du mélange",
+            "Il ne produit aucune chaleur",
+            "Il utilise uniquement de l’électricité solaire directe"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Quel principe commun retrouve-t-on dans une centrale hydraulique et une éolienne ?",
+        "a": [
+            "Un fluide met en mouvement une turbine ou un rotor qui entraîne une génératrice",
+            "Un combustible fossile est toujours brûlé dans la chambre",
+            "Une réaction nucléaire produit directement la rotation",
+            "Un écran convertit la lumière en mouvement"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le conteneur maritime a-t-il transformé le commerce mondial ?",
+        "a": [
+            "Il a standardisé le transport et réduit les temps de manutention",
+            "Il a rendu les bateaux inutiles",
+            "Il a imposé le transport uniquement par avion",
+            "Il a supprimé la nécessité des ports"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Quel énoncé décrit le mieux le rôle des capteurs dans les systèmes modernes ?",
+        "a": [
+            "Ils mesurent une grandeur et fournissent une information au système",
+            "Ils remplacent systématiquement les moteurs",
+            "Ils stockent l’énergie principale",
+            "Ils servent uniquement de décoration"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Pourquoi le nucléaire civil demande-t-il une forte culture de sûreté ?",
+        "a": [
+            "Les conséquences d’un accident peuvent être graves et durables",
+            "La réaction ne produit aucune chaleur",
+            "Le combustible est identique au bois",
+            "La centrale ne contient aucun système de contrôle"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Dans l’automobile moderne, pourquoi l’électronique est-elle devenue centrale ?",
+        "a": [
+            "Elle gère moteur, sécurité, assistance et diagnostic",
+            "Elle remplace le besoin de roues",
+            "Elle supprime toutes les pièces mécaniques",
+            "Elle empêche l’utilisation de capteurs"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Pourquoi les télécommunications ont-elles progressé avec les satellites ?",
+        "a": [
+            "Elles peuvent couvrir de grandes zones et relier des régions éloignées",
+            "Elles empêchent toute communication locale",
+            "Elles remplacent tous les câbles électriques domestiques",
+            "Elles fonctionnent uniquement sous terre"
+        ],
+        "correct": 0
+    },
+    {
+        "cat": "Histoire générale des techniques",
+        "difficulty": "Difficile",
+        "q": "Quel lien existe entre robotique industrielle et production moderne ?",
+        "a": [
+            "Les robots peuvent réaliser des tâches répétitives avec précision et régularité",
+            "Les robots rendent inutile toute conception",
+            "Les robots ne peuvent fonctionner qu’en bois",
+            "Les robots interdisent les chaînes de production"
+        ],
+        "correct": 0
+    }
+];
+
+const CAT_COLORS = {
+    "Matériaux": "var(--mat)",
+    "Informatique, web, réseau et IA": "var(--info)",
+    "Histoire de l’informatique": "var(--histinfo)",
+    "Sources et formes d’énergie": "var(--energie)",
+    "Histoire générale des techniques": "var(--tech)"
+};
+
+let currentIndex = null;
+let selectedAnswer = null;
+let currentShownAnswers = [];
+let currentCorrectShownIndex = null;
+let used = JSON.parse(localStorage.getItem("trivial-techno-150-plausible-used") || "[]");
+let scores = JSON.parse(localStorage.getItem("trivial-techno-150-plausible-scores") || "[0,0,0,0]");
+let timer = null;
+let timerRemaining = 45;
+let timerTotal = 45;
+
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function shuffledAnswers(q) {
+    const arr = q.a.map((answer, originalIndex) => ({
+        answer,
+        isCorrect: originalIndex === q.correct
+    }));
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function saveState() {
+    localStorage.setItem("trivial-techno-150-plausible-used", JSON.stringify(used));
+    localStorage.setItem("trivial-techno-150-plausible-scores", JSON.stringify(scores));
+}
+
+function buildDomains() {
+    const domains = [...new Set(QUESTIONS.map(q => q.cat))];
+    const root = document.getElementById("domains");
+    root.innerHTML = "";
+    domains.forEach(cat => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "domain";
+        const title = document.createElement("div");
+        title.className = "domain-title";
+        title.innerHTML = `<span class="dot" style="color:${CAT_COLORS[cat]}; background:${CAT_COLORS[cat]}"></span><span>${escapeHtml(cat)}</span>`;
+        wrapper.appendChild(title);
+
+        ["Intermédiaire", "Difficile"].forEach(level => {
+            const items = QUESTIONS.map((q, idx) => ({...q, idx})).filter(q => q.cat === cat && q.difficulty === level);
+            const levelTitle = document.createElement("div");
+            levelTitle.className = "level-title";
+            levelTitle.innerHTML = `<strong>${level}</strong><span>${items.filter(item => used.includes(item.idx)).length} / ${items.length} jouées</span>`;
+            wrapper.appendChild(levelTitle);
+
+            const grid = document.createElement("div");
+            grid.className = "grid";
+            items.forEach((item, localIdx) => {
+                const btn = document.createElement("button");
+                btn.className = "qbtn";
+                if (level === "Difficile") btn.classList.add("hard-number");
+                if (used.includes(item.idx)) btn.classList.add("used");
+                btn.textContent = localIdx + 1;
+                btn.title = item.q;
+                btn.onclick = () => showQuestion(item.idx);
+                grid.appendChild(btn);
+            });
+            wrapper.appendChild(grid);
+        });
+
+        root.appendChild(wrapper);
+    });
+    buildStats();
+}
+
+function buildStats() {
+    const root = document.getElementById("stats");
+    const played = used.length;
+    const mediumTotal = QUESTIONS.filter(q => q.difficulty === "Intermédiaire").length;
+    const hardTotal = QUESTIONS.filter(q => q.difficulty === "Difficile").length;
+    const mediumPlayed = QUESTIONS.filter((q, i) => q.difficulty === "Intermédiaire" && used.includes(i)).length;
+    const hardPlayed = QUESTIONS.filter((q, i) => q.difficulty === "Difficile" && used.includes(i)).length;
+    root.innerHTML = `
+        <div class="stat"><strong>${played}</strong> / ${QUESTIONS.length} jouées</div>
+        <div class="stat"><strong>${QUESTIONS.length - played}</strong> restantes</div>
+        <div class="stat">Intermédiaires : <strong>${mediumPlayed}</strong> / ${mediumTotal}</div>
+        <div class="stat">Difficiles : <strong>${hardPlayed}</strong> / ${hardTotal}</div>
+    `;
+}
+
+function buildScoreboard() {
+    const root = document.getElementById("scoreboard");
+    root.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+        const row = document.createElement("div");
+        row.className = "team";
+        row.innerHTML = `
+            <strong>Équipe ${i + 1}</strong>
+            <button class="small" onclick="changeScore(${i}, -1)">-</button>
+            <span class="score">${scores[i]}</span>
+            <button class="small" onclick="changeScore(${i}, 1)">+1</button>
+            <button class="small" onclick="changeScore(${i}, 2)">+2</button>
+        `;
+        root.appendChild(row);
+    }
+}
+
+function changeScore(team, delta) {
+    scores[team] = Math.max(0, scores[team] + delta);
+    saveState();
+    buildScoreboard();
+}
+
+function showQuestion(index) {
+    stopTimer();
+    currentIndex = index;
+    selectedAnswer = null;
+    if (!used.includes(index)) {
+        used.push(index);
+        saveState();
+    }
+    buildDomains();
+
+    const q = QUESTIONS[index];
+    const localNumber = QUESTIONS.filter((x, i) => x.cat === q.cat && x.difficulty === q.difficulty && i <= index).length;
+    const totalInLevel = QUESTIONS.filter(x => x.cat === q.cat && x.difficulty === q.difficulty).length;
+    const color = CAT_COLORS[q.cat];
+    const difficultyClass = q.difficulty === "Difficile" ? "difficulty-hard" : "difficulty-medium";
+    const suggestedPoints = q.difficulty === "Difficile" ? "2 points" : "1 point";
+    currentShownAnswers = shuffledAnswers(q);
+    currentCorrectShownIndex = currentShownAnswers.findIndex(item => item.isCorrect);
+
+    const card = document.getElementById("card");
+    card.innerHTML = `
+        <div>
+            <div class="badge-row">
+                <div class="badge"><span class="dot" style="color:${color}; background:${color}"></span>${escapeHtml(q.cat)}</div>
+                <div class="badge ${difficultyClass}">${escapeHtml(q.difficulty)} - ${suggestedPoints}</div>
+                <div class="badge question-number">Question ${localNumber} / ${totalInLevel}</div>
+            </div>
+
+            <div class="question">${escapeHtml(q.q)}</div>
+
+            <div class="answers">
+                ${currentShownAnswers.map((item, i) => `
+                    <div class="answer" onclick="selectAnswer(${i})" id="answer-${i}">
+                        <span class="letter">${String.fromCharCode(65 + i)}</span>
+                        <span>${escapeHtml(item.answer)}</span>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div class="reveal" id="reveal">
+                <strong>Réponse :</strong> ${String.fromCharCode(65 + currentCorrectShownIndex)} - ${escapeHtml(currentShownAnswers[currentCorrectShownIndex].answer)}
+            </div>
+        </div>
+
+        <div>
+            <div class="controls">
+                <button class="warning" onclick="revealAnswer()">Afficher la réponse</button>
+                <button class="primary" onclick="startTimer(45)">Chrono 45 s</button>
+                <button onclick="startTimer(30)">Chrono 30 s</button>
+                <button onclick="nextUnused()">Question suivante</button>
+                <button onclick="randomQuestion()">Hasard total</button>
+                <button class="hard" onclick="randomByDifficulty('Difficile')">Difficile</button>
+            </div>
+            <div class="timer">
+                <div class="timer-display" id="timerDisplay">45</div>
+                <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+                <button class="small" onclick="stopTimer()">Stop</button>
+            </div>
+        </div>
+    `;
+    updateTimerDisplay();
+}
+
+function selectAnswer(i) {
+    if (currentIndex === null) return;
+
+    selectedAnswer = i;
+
+    // On retire les anciens états visuels.
+    document.querySelectorAll(".answer").forEach(el => {
+        el.classList.remove("selected", "correct", "wrong");
+    });
+
+    const clicked = document.getElementById(`answer-${i}`);
+    if (!clicked) return;
+
+    // Validation immédiate au clic :
+    // vert si la réponse cliquée est bonne, rouge si elle est fausse.
+    if (i === currentCorrectShownIndex) {
+        clicked.classList.add("correct");
+    } else {
+        clicked.classList.add("wrong");
+    }
+}
+
+function revealAnswer() {
+    if (currentIndex === null) return;
+    document.getElementById("reveal").classList.add("visible");
+    document.querySelectorAll(".answer").forEach((el, i) => {
+        el.classList.remove("selected");
+        if (i === currentCorrectShownIndex) el.classList.add("correct");
+        if (selectedAnswer !== null && i === selectedAnswer && i !== currentCorrectShownIndex) el.classList.add("wrong");
+    });
+}
+
+function remainingIndexes(filterFn = () => true) {
+    return QUESTIONS.map((q, i) => ({q, i})).filter(item => !used.includes(item.i) && filterFn(item.q)).map(item => item.i);
+}
+
+function randomQuestion() {
+    const remaining = remainingIndexes();
+    if (remaining.length === 0) {
+        alert("Toutes les questions ont été jouées.");
+        return;
+    }
+    const index = remaining[Math.floor(Math.random() * remaining.length)];
+    showQuestion(index);
+}
+
+function randomByDifficulty(level) {
+    const remaining = remainingIndexes(q => q.difficulty === level);
+    if (remaining.length === 0) {
+        alert(`Toutes les questions ${level.toLowerCase()}s ont été jouées.`);
+        return;
+    }
+    const index = remaining[Math.floor(Math.random() * remaining.length)];
+    showQuestion(index);
+}
+
+function nextUnused() {
+    const start = currentIndex === null ? -1 : currentIndex;
+    for (let offset = 1; offset <= QUESTIONS.length; offset++) {
+        const idx = (start + offset) % QUESTIONS.length;
+        if (!used.includes(idx)) {
+            showQuestion(idx);
+            return;
+        }
+    }
+    alert("Toutes les questions ont été jouées.");
+}
+
+function resetGame() {
+    const ok = confirm("Réinitialiser les questions jouées et les scores ?");
+    if (!ok) return;
+    used = [];
+    scores = [0,0,0,0];
+    currentIndex = null;
+    selectedAnswer = null;
+    saveState();
+    buildDomains();
+    buildScoreboard();
+    document.getElementById("card").innerHTML = `
+        <div class="empty">
+            <h2>Nouvelle partie</h2>
+            <p>Choisis une question dans le plateau ou tire une question au hasard.</p>
+        </div>
+    `;
+}
+
+function startTimer(seconds) {
+    stopTimer();
+    timerTotal = seconds;
+    timerRemaining = seconds;
+    updateTimerDisplay();
+    timer = setInterval(() => {
+        timerRemaining--;
+        updateTimerDisplay();
+        if (timerRemaining <= 0) {
+            stopTimer();
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (timer) {
+        clearInterval(timer);
+        timer = null;
+    }
+}
+
+function updateTimerDisplay() {
+    const display = document.getElementById("timerDisplay");
+    const bar = document.getElementById("progressBar");
+    if (!display || !bar) return;
+    display.textContent = timerRemaining;
+    const pct = Math.max(0, Math.min(100, (timerRemaining / timerTotal) * 100));
+    bar.style.width = pct + "%";
+}
+
+function toggleBigMode() {
+    document.body.classList.toggle("big-mode");
+}
+
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === " ") {
+        e.preventDefault();
+        revealAnswer();
+    }
+    if (e.key.toLowerCase() === "h") randomQuestion();
+    if (e.key.toLowerCase() === "i") randomByDifficulty("Intermédiaire");
+    if (e.key.toLowerCase() === "d") randomByDifficulty("Difficile");
+    if (e.key.toLowerCase() === "n") nextUnused();
+});
+
+buildDomains();
+buildScoreboard();
+</script>
+</body>
+</html>
